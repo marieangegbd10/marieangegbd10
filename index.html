@@ -1,234 +1,245 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV de Marie-Ange</title>
+    <meta name="description" content="Portfolio professionnel de Sèdami Marie-Ange GBAGUIDI, étudiante en Licence 3 Sécurité informatique à ESGIS.">
+    <title>Sèdami Marie-Ange GBAGUIDI | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div id="splash-screen">
-        <div class="cursor-dot"></div>
-<div class="cursor-outline"></div>
-    <div class="splash-content">
-        <h1 class="logo-text">
-            <span class="letter">M</span>
-            <span class="letter">A</span>
-            <span class="letter">R</span>
-            <span class="letter">I</span>
-            <span class="letter">E</span>
-            <span>-</span>
-            <span class="letter">A</span>
-            <span class="letter">N</span>
-            <span class="letter">G</span>
-            <span class="letter">E</span>
-        </h1>
-        <p class="loader-text">Initialisation de l'élégance...</p>
+    <!-- Écran d'accueil -->
+    <div id="splash-screen" aria-label="Chargement du portfolio">
+        <div class="splash-content">
+            <div class="logo-text">MARIE-ANGE</div>
+            <p class="loader-text">Initialisation du portfolio...</p>
+        </div>
     </div>
-</div>
-<button onclick="window.print()" class="print-btn">
-    <i class="fas fa-file-pdf"></i> Télécharger en PDF
-</button>
-<button id="theme-toggle" class="theme-btn" title="Changer le mode">
-    <span id="theme-icon">🌙</span>
-</button>
-    <div class="cv-container">
-        <header>
-            <img src="photo.jpg" alt="Photo de Marie-Ange" class="profile-pic">
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <!-- Barre d'actions -->
+    <nav class="action-bar" aria-label="Actions du portfolio">
+        <button id="palette-toggle" class="action-btn palette-btn" type="button" aria-label="Changer les couleurs" title="Changer les couleurs">
+            <i class="fas fa-palette"></i><span>Couleurs</span>
+        </button>
+        <button id="theme-toggle" class="action-btn theme-btn" type="button" aria-label="Basculer entre mode clair et mode sombre" title="Mode clair / sombre">
+            <i id="theme-icon" class="fas fa-sun"></i>
+        </button>
+        <button id="print-btn" class="action-btn print-btn" type="button">
+            <i class="fas fa-file-pdf"></i><span>Imprimer / PDF</span>
+        </button>
+    </nav>
+
+    <main class="cv-container">
+        <header class="hero">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <img src="photo.jpg" alt="Photo de Sèdami Marie-Ange GBAGUIDI" class="profile-pic">
+            <p class="eyebrow">PORTFOLIO PROFESSIONNEL</p>
             <h1>Sèdami Marie-Ange GBAGUIDI</h1>
-            <p class="subtitle">Étudiante en 2ème année d'Informatique (L2IRT)</p>
+            <p class="subtitle">Étudiante en Licence 3 — Sécurité informatique (L3IRT SI)</p>
+            <div class="hero-tags">
+                <span><i class="fas fa-shield-halved"></i> Cybersécurité</span>
+                <span><i class="fas fa-network-wired"></i> Systèmes & réseaux</span>
+                <span><i class="fas fa-magnifying-glass"></i> Investigation numérique</span>
+            </div>
         </header>
 
-        <section class="bio-contact">
+        <section class="bio-contact section-block">
             <div class="bio">
-                <div class="section-title">À PROPOS DE MOI</div>
-                <p>Étudiante passionnée par le développement logiciel, j'ai acquis des bases solides en programmation (Java, C, Web) et en gestion de données (SQL, Merise). Mon cursus en IRT m'a permis de développer un esprit analytique fort. Je suis à la recherche d'opportunités pour appliquer mes compétences techniques en entreprise.</p>
+                <h2 class="section-title"><i class="fas fa-user"></i> À PROPOS DE MOI</h2>
+                <p>Étudiante en troisième année d'informatique, spécialisée en sécurité informatique à l'ESGIS. Intéressée par la cybersécurité, l'administration des systèmes et réseaux ainsi que l'investigation numérique. Je développe mes compétences en audit de sécurité, analyse de vulnérabilités et sécurisation des infrastructures informatiques. Mon objectif professionnel est de me spécialiser dans le domaine du Digital Forensics and Incident Response (DFIR).</p>
             </div>
-            <div class="contact-info">
-                <div class="section-title">CONTACT</div>
+            <aside class="contact-info">
+                <h2 class="section-title"><i class="fas fa-address-card"></i> CONTACT</h2>
                 <ul>
-    <li><i class="fas fa-phone-alt"></i> [+229 01 43 00 33 34]</li>
-    <li><i class="fas fa-envelope"></i> [sedamimarieangegbaguidi@email.com]</li>
-    <li><i class="fab fa-linkedin"></i> LinkedIn.com/in/sèdami Marie-Ange Gbaguidi</li>
-    <li><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</li>
-</ul>
-                
-            </div>
+                    <li><i class="fas fa-phone"></i><span>[+229 01 43 00 33 34]</span></li>
+                    <li><i class="fas fa-envelope"></i><span>[sedamimarieangegbaguidi@email.com]</span></li>
+                    <li><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/s%C3%A9dami-marie-ange-gbaguidi-535b71386/" target="_blank" rel="noopener noreferrer">Voir mon profil LinkedIn</a></li>
+                    <li><i class="fas fa-location-dot"></i><span>Cotonou, Bénin</span></li>
+                </ul>
+            </aside>
         </section>
 
-        <section class="content">
-            <div class="section-title">COMPÉTENCES TECHNIQUES</div>
-            <div class="skills-grid">
-                <div>
-    <h4><i class="fas fa-code"></i> Langages</h4>
-    <ul>
-        <li><i class="fab fa-java"></i> Java (POO)</li>
-        <li><i class="fas fa-terminal"></i> Langage C</li>
-        <li><i class="fab fa-html5"></i> HTML5 / <i class="fab fa-css3-alt"></i> CSS3</li>
-        <li><i class="fab fa-php"></i> PHP & MySQL</li>
-    </ul>
-</div>
-                <div>
-    <h4><i class="fas fa-tools"></i> Outils & Méthodes</h4>
-    <ul>
-        <li><i class="fab fa-git-alt"></i> Git (Versioning)</li>
-        <li><i class="fas fa-project-diagram"></i> UML & Merise</li>
-        <li><i class="fas fa-database"></i> SQL (Bases de données)</li>
-    </ul>
-</div>
-
-<div>
-    <h4><i class="fas fa-desktop"></i> Systèmes & Réseaux</h4>
-    <ul>
-        <li><i class="fab fa-linux"></i> Linux (Administration)</li>
-        <li><i class="fas fa-network-wired"></i> Réseaux (CCNA1)</li>
-        <li><i class="fas fa-microchip"></i> Architecture matérielle</li>
-    </ul>
-</div>
-            </div>
-        </section>
-
-        <section class="cursus">
-            <div class="section-title-large">CURSUS SCOLAIRE</div>
+        <section class="section-block">
+            <h2 class="section-title-large"><i class="fas fa-graduation-cap"></i> CURSUS SCOLAIRE</h2>
             <div class="timeline">
-                <div class="timeline-item">
-                    <span class="year">2026 (En cours)</span>
+                <article class="timeline-item">
+                    <span class="year">2026 — En cours</span>
+                    <h3>Licence 3 Informatique — Sécurité informatique (L3IRT SI)</h3>
+                    <p class="school-name">ESGIS</p>
+                </article>
+                <article class="timeline-item">
+                    <span class="year">2026</span>
                     <h3>Licence 2 en Informatique et Réseaux (L2IRT)</h3>
-                    <p class="school-name">[ESGIS]</p>
-                </div>
-                <div class="timeline-item">
+                    <p class="school-name">ESGIS</p>
+                </article>
+                <article class="timeline-item">
                     <span class="year">2025</span>
                     <h3>Licence 1 en Informatique et Réseaux (L1IRT)</h3>
-                    <p class="school-name">[ESGIS]</p>
-                </div>
-                <div class="timeline-item">
+                    <p class="school-name">ESGIS</p>
+                </article>
+                <article class="timeline-item">
                     <span class="year">2024</span>
-                    <h3>Baccalauréat (Série [D])</h3>
-                    <p class="school-name">[Martin Luther King]</p>
-                </div>
-                <div class="timeline-item">
+                    <h3>Baccalauréat — Série D</h3>
+                    <p class="school-name">Martin Luther King</p>
+                </article>
+                <article class="timeline-item">
                     <span class="year">2021</span>
-                    <h3>BEPC (Brevet d'Études du Premier Cycle)</h3>
-                </div>
-                <div class="timeline-item">
+                    <h3>BEPC — Brevet d'Études du Premier Cycle</h3>
+                </article>
+                <article class="timeline-item">
                     <span class="year">2017</span>
-                    <h3>CEP (Certificat d'Études Primaires)</h3>
-                </div>
+                    <h3>CEP — Certificat d'Études Primaires</h3>
+                </article>
             </div>
         </section>
-<section class="projects">
-            <div class="section-title-large">PROJETS RÉALISÉS</div>
+
+        <section class="section-block">
+            <h2 class="section-title-large"><i class="fas fa-laptop-code"></i> COMPÉTENCES TECHNIQUES</h2>
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <h3><i class="fas fa-code"></i> Développement & langages</h3>
+                    <ul>
+                        <li>HTML5 / CSS3 / JavaScript</li>
+                        <li>Python</li>
+                        <li>Java (POO) et langage C</li>
+                        <li>PHP</li>
+                        <li>Node.js</li>
+                        <li>SQL / MySQL</li>
+                        <li>Shell / Bash</li>
+                    </ul>
+                </article>
+                <article class="skill-card">
+                    <h3><i class="fas fa-shield-halved"></i> Cybersécurité</h3>
+                    <ul>
+                        <li>Nmap</li>
+                        <li>OpenVAS</li>
+                        <li>Lynis</li>
+                        <li>Ghidra</li>
+                        <li>Analyse de vulnérabilités</li>
+                        <li>Buffer Overflow — travaux pratiques</li>
+                        <li>Sécurité Wi-Fi et sécurité réseau</li>
+                    </ul>
+                </article>
+                <article class="skill-card">
+                    <h3><i class="fas fa-server"></i> Systèmes & réseaux</h3>
+                    <ul>
+                        <li>Linux / Kali Linux</li>
+                        <li>Windows Server</li>
+                        <li>Réseaux — notions CCNA</li>
+                        <li>Cisco Packet Tracer</li>
+                        <li>VLAN, trunk et routage</li>
+                        <li>DNS / DNSSEC</li>
+                        <li>Samba</li>
+                    </ul>
+                </article>
+                <article class="skill-card">
+                    <h3><i class="fas fa-screwdriver-wrench"></i> Outils & environnements</h3>
+                    <ul>
+                        <li>Git / GitHub</li>
+                        <li>Docker</li>
+                        <li>Ansible</li>
+                        <li>VMware / Hyper-V</li>
+                        <li>Visual Studio Code</li>
+                    </ul>
+                </article>
+                <article class="skill-card">
+                    <h3><i class="fas fa-diagram-project"></i> Méthodes & conception</h3>
+                    <ul>
+                        <li>UML / Merise</li>
+                        <li>Test-Driven Development (TDD)</li>
+                        <li>Algorithmique</li>
+                        <li>Administration de bases de données</li>
+                    </ul>
+                </article>
+                <article class="skill-card">
+                    <h3><i class="fas fa-book-open"></i> Formation en cours</h3>
+                    <ul>
+                        <li>Formation Fortinet NSE — en cours</li>
+                    </ul>
+                    <p class="skill-note">Formation suivie actuellement ; aucune certification n'est déclarée comme obtenue.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title-large"><i class="fas fa-diagram-project"></i> PROJETS RÉALISÉS</h2>
             <div class="projects-grid">
-                <div class="project-card">
-                    <h4>Gestion de Bulletins</h4>
-                    <p>Application web complète développée avec <strong>PHP et MySQL</strong> pour la gestion des notes scolaires.</p>
-                </div>
-                <div class="project-card">
-                    <h4>Modélisation de Données</h4>
-                    <p>Conception de bases de données complexes (Salle de spectacle, Vente de véhicules) via la méthode <strong>Merise</strong>.</p>
-                </div>
-                <div class="project-card">
-                    <h4>Algorithmique Python</h4>
-                    <p>Développement de scripts optimisés pour la résolution d'exercices logiques et mathématiques.</p>
-                </div>
-                <div class="project-card">
-                    <h4>CV Interactif</h4>
-                    <p>Création et déploiement de mon propre CV numérique en utilisant <strong>HTML5, CSS3 et JavaScript</strong>.</p>
-                </div>
-            </div>
-            <section class="extras">
-            <div class="section-title-large">LANGUES & ATOUTS</div>
-            <div class="extras-grid">
-                <p><strong>🌍 Langues :</strong> Français (Maternel), Anglais (Technique & Informatique)</p>
-                <p><strong>✨ Qualités :</strong> Rigueur d'analyse, Esprit d'équipe, Curiosité technologique</p>
-                <p><strong>🎨 Loisirs :</strong> Peinture, Ecriture et lecture, Veille technologique, Séries & Drama</p>
+                <article class="project-card">
+                    <h3>Gestion de bulletins</h3>
+                    <p>Application web développée avec <strong>PHP et MySQL</strong> pour la gestion des notes scolaires.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Modélisation de données</h3>
+                    <p>Conception de bases de données pour une salle de spectacle et une activité de vente de véhicules avec la méthode <strong>Merise</strong>.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Algorithmique Python</h3>
+                    <p>Développement de scripts pour résoudre des exercices logiques et mathématiques.</p>
+                </article>
+                <article class="project-card">
+                    <h3>CV interactif</h3>
+                    <p>Conception d'un portfolio numérique avec <strong>HTML5, CSS3 et JavaScript</strong>.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Travaux pratiques réseau — Cisco Packet Tracer</h3>
+                    <p>Configuration et vérification de réseaux : VLAN, trunk 802.1Q, routage, adressage IP et tests de connectivité.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Administration systèmes — Linux et Windows Server</h3>
+                    <p>Travaux pratiques autour de l'administration Linux, du partage Samba, des services Windows Server, DNS et IIS.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Audit et durcissement de systèmes</h3>
+                    <p>Travaux pratiques d'analyse et de renforcement de la sécurité avec OpenVAS et Lynis, notamment sur des services web et bases de données.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Analyse binaire et exploitation — laboratoire</h3>
+                    <p>Initiation à l'analyse de binaires avec Ghidra et étude d'un cas de dépassement de tampon (Buffer Overflow) dans un environnement de laboratoire.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Conteneurisation avec Docker</h3>
+                    <p>Travaux pratiques de déploiement d'environnements applicatifs avec Node.js, MySQL et Docker.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Étude de la sécurité Wi-Fi</h3>
+                    <p>Étude des méthodes d'attaque, des vulnérabilités, des mesures de protection et des risques résiduels des réseaux Wi-Fi.</p>
+                </article>
             </div>
         </section>
-        </section>
-        <section class="xp">
-            <div class="section-title-large">EXPÉRIENCE PROFESSIONNELLE</div>
-            <div class="experience-item">
-                <span class="date">Aout - Septembre [Année de L1]</span>
-                <h3>Stage au Secrétariat - Gestion de Données</h3>
-                <p class="company-name">[Nom de l'Organisation ou École]</p>
+
+        <section class="section-block">
+            <h2 class="section-title-large"><i class="fas fa-briefcase"></i> EXPÉRIENCE PROFESSIONNELLE</h2>
+            <article class="experience-item">
+                <span class="date">Août – Septembre [Année de L1]</span>
+                <h3>Stage au Secrétariat — Gestion de données</h3>
+                <p class="company-name">[Nom de l'organisation ou de l'école]</p>
                 <p class="xp-desc">
                     <strong>Missions :</strong><br>
                     • Accueil et orientation technique des nouveaux bacheliers.<br>
-                    • **Gestion de base de données** : Inscription et mise à jour des dossiers dans le système informatique.<br>
+                    • Gestion de base de données : inscription et mise à jour des dossiers dans le système informatique.<br>
                     • Vérification de l'intégrité des données saisies.
                 </p>
+            </article>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title-large"><i class="fas fa-language"></i> LANGUES & ATOUTS</h2>
+            <div class="extras-grid">
+                <p><strong>Langues :</strong> Français (langue maternelle), Anglais (technique et informatique).</p>
+                <p><strong>Qualités :</strong> Rigueur d'analyse, esprit d'équipe, curiosité technologique.</p>
+                <p><strong>Loisirs :</strong> Peinture, écriture et lecture, veille technologique, séries et dramas.</p>
             </div>
         </section>
-    </div>
+
+        <footer class="site-footer">
+            <p>© <span id="current-year">2026</span> Sèdami Marie-Ange GBAGUIDI — Portfolio professionnel</p>
+        </footer>
+    </main>
 
     <script src="script.js"></script>
-    <script>
-    // Attend que toute la page soit chargée
-    window.addEventListener('load', function() {
-        // Sélectionne l'écran de chargement
-        var splashScreen = document.getElementById('splash-screen');
-        
-        // Patiente 3 secondes (3000 millisecondes)
-        setTimeout(function() {
-            // Ajoute la classe 'hidden' pour le cacher doucement
-            splashScreen.classList.add('hidden');
-        }, 3000); // Tu peux changer ce temps (ex: 2000 pour 2s)
-    });
-    
-</script>
-<script>
-    // Attend que la splash screen disparaisse (un peu plus de 3 secondes)
-    setTimeout(function() {
-       // Remplace l'ancienne ligne par celle-là :
-const photo = document.querySelector('header img');
-        // Si la photo n'existe pas, on arrête
-        if (!photo) return;
-
-        // Écoute les mouvements de la souris
-        document.addEventListener('mousemove', function(e) {
-            // Calcule la position de la souris par rapport au centre de l'écran
-            const x = (window.innerWidth / 2 - e.pageX) / 25; // Sensibilité horizontale (plus le chiffre est grand, moins ça bouge)
-            const y = (window.innerHeight / 2 - e.pageY) / 25; // Sensibilité verticale
-
-            // Applique une rotation 3D à l'image en fonction de la souris
-            photo.style.transform = 'rotateY(' + x + 'deg) rotateX(' + -y + 'deg) scale(1.05)';
-        });
-
-        // Quand la souris quitte la page, remet la photo à plat
-        document.addEventListener('mouseleave', function() {
-            photo.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
-        });
-
-    }, 3500); // Démarre 0.5s APRÈS la fin de la splash screen (3s + 0.5s)
-</script>
-<script>
-    // 1. GESTION DE LA SPLASH SCREEN
-    window.addEventListener('load', function() {
-        var splashScreen = document.getElementById('splash-screen');
-        setTimeout(function() {
-            splashScreen.classList.add('hidden');
-        }, 3000); 
-    });
-
-    // 2. GESTION DE LA PHOTO INTERACTIVE (TILT)
-    setTimeout(function() {
-        const photo = document.querySelector('header img'); 
-
-        if (!photo) return;
-
-        document.addEventListener('mousemove', function(e) {
-            const x = (window.innerWidth / 2 - e.pageX) / 30; 
-            const y = (window.innerHeight / 2 - e.pageY) / 30; 
-
-            photo.style.transform = 'rotateY(' + x + 'deg) rotateX(' + -y + 'deg) scale(1.1)';
-        });
-
-        document.addEventListener('mouseleave', function() {
-            photo.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
-        });
-    }, 3500);
-</script>
-<script src="script.js"></script>
 </body>
 </html>

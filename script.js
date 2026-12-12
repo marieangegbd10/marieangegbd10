@@ -1,63 +1,82 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const themeBtn = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
+document.addEventListener("DOMContentLoaded", () => {
     const body = document.body;
+    const themeButton = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const paletteButton = document.getElementById("palette-toggle");
+    const printButton = document.getElementById("print-btn");
 
-    // Gestion du Mode Sombre
-    themeBtn.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        
-        // Change l'icône selon le mode
-        if (body.classList.contains('dark-mode')) {
-            themeIcon.textContent = '☀️'; // Soleil pour revenir au clair
-        } else {
-            themeIcon.textContent = '🌙'; // Lune pour passer au sombre
+    // Mode clair / sombre
+    themeButton?.addEventListener("click", () => {
+        body.classList.toggle("light-mode");
+        if (themeIcon) {
+            themeIcon.className = body.classList.contains("light-mode")
+                ? "fas fa-moon"
+                : "fas fa-sun";
         }
     });
 
-    // --- Garder tes animations existantes ---
-    const sections = document.querySelectorAll('section');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }
-        });
-    }, { threshold: 0.1 });
-
-    sections.forEach(section => {
-        section.style.opacity = "0";
-        section.style.transform = "translateY(20px)";
-        section.style.transition = "all 0.8s ease-out";
-        observer.observe(section);
-    });
-});
-// --- Code pour la Splash Screen (Garder tes animations existantes) ---
-// Ajoute ceci ici :
-    const splashScreen = document.getElementById('splash-screen');
-    window.addEventListener('load', function() {
-        setTimeout(function() {
-            splashScreen.classList.add('hidden');
-        }, 3000); 
+    // Changement de palette : violet/cyan -> rose -> émeraude
+    const palettes = ["default", "rose", "emerald"];
+    let paletteIndex = 0;
+    paletteButton?.addEventListener("click", () => {
+        paletteIndex = (paletteIndex + 1) % palettes.length;
+        if (paletteIndex === 0) {
+            body.removeAttribute("data-palette");
+        } else {
+            body.setAttribute("data-palette", palettes[paletteIndex]);
+        }
     });
 
-// --- Code pour l'effet de photo interactive (TILT) ---
-// Ajoute ceci après :
-    const photo = document.querySelector('header img'); 
+    // Impression : le CSS @media print force automatiquement le fond blanc.
+    printButton?.addEventListener("click", () => window.print());
 
-    if (photo) {
-        document.addEventListener('mousemove', function(e) {
-            const speed = 15; // Plus ce chiffre est petit, plus ça tourne fort
-            const x = (window.innerWidth / 2 - e.pageX) / speed;
-            const y = (window.innerHeight / 2 - e.pageY) / speed;
+    // Splash screen
+    const splash = document.getElementById("splash-screen");
+    const hideSplash = () => splash?.classList.add("hidden");
+    if (document.readyState === "complete") {
+        setTimeout(hideSplash, 900);
+    } else {
+        window.addEventListener("load", () => setTimeout(hideSplash, 900), { once: true });
+    }
+    setTimeout(hideSplash, 4000); // sécurité anti-écran bloqué
 
-            photo.style.transform = `perspective(1000px) rotateY(${-x}deg) rotateX(${y}deg) scale(1.1)`;
+    // Effet 3D sur la photo, uniquement avec souris/clavier adaptés
+    const photo = document.querySelector(".profile-pic");
+    const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if (photo && finePointer) {
+        photo.addEventListener("mousemove", (event) => {
+            const rect = photo.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            photo.style.transform = `perspective(800px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg) scale(1.05)`;
         });
-
-        document.addEventListener('mouseleave', function() {
-            photo.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
+        photo.addEventListener("mouseleave", () => {
+            photo.style.transform = "perspective(800px) rotateY(0) rotateX(0) scale(1)";
         });
     }
 
-// --- Fin de l'ajout ---
+    // Curseur personnalisé
+    const dot = document.querySelector(".cursor-dot");
+    const outline = document.querySelector(".cursor-outline");
+    if (dot && outline && finePointer) {
+        document.addEventListener("mousemove", (event) => {
+            dot.style.left = `${event.clientX}px`;
+            dot.style.top = `${event.clientY}px`;
+            outline.style.left = `${event.clientX}px`;
+            outline.style.top = `${event.clientY}px`;
+        });
+        document.querySelectorAll("a,button,.project-card").forEach((element) => {
+            element.addEventListener("mouseenter", () => {
+                outline.style.width = "48px";
+                outline.style.height = "48px";
+            });
+            element.addEventListener("mouseleave", () => {
+                outline.style.width = "34px";
+                outline.style.height = "34px";
+            });
+        });
+    }
+
+    const year = document.getElementById("current-year");
+    if (year) year.textContent = new Date().getFullYear();
+});
